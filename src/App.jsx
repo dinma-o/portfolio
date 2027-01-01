@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import TopBar from './components/TopBar.jsx'
 import Home from './components/Home.jsx'
+import About from './components/About.jsx'
 import Experience from './components/Experience.jsx'
 import Projects from './components/Projects.jsx'
 import Skills from './components/Skills.jsx'
@@ -10,7 +11,7 @@ import useActiveSection from './hooks/useActiveSection.js'
 import Boot from './components/Boot.jsx'
 import { shouldBoot } from './boot.js'
 
-const SECTIONS = ['hello', 'experience', 'projects', 'skills', 'contact']
+const SECTIONS = ['hello', 'about', 'experience', 'projects', 'skills', 'contact']
 
 export default function App() {
   const active = useActiveSection(SECTIONS)
@@ -32,6 +33,7 @@ export default function App() {
         <main>
           <Home ready={ready} />
           <div className="wrap">
+            <About />
             <Experience />
             <Projects />
             <Skills />

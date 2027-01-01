@@ -11,7 +11,7 @@ export const links = {
 }
 
 export const nav = [
-  { href: '#hello', label: 'About', icon: 'about', window: 'welcome.exe' },
+  { href: '#about', label: 'About', icon: 'about', window: 'about_me.txt' },
   { href: '#experience', label: 'Experience', icon: 'experience', short: 'Work', window: 'experience_folder' },
   { href: '#projects', label: 'Projects', icon: 'projects', short: 'Projects', window: 'C:\\dinma\\projects' },
   { href: '#skills', label: 'Skills', icon: 'skills', short: 'Skills', window: 'my_laptop.png' },
@@ -22,6 +22,23 @@ export const hero = {
   name: 'Chidinma',
   role: 'Software Engineer',
   blurb: 'I love backend and API work, and making systems better: safer, faster and easier to build on.',
+}
+
+export const about = {
+  lead: "I'm a software engineer who likes the parts of software that people rely on but rarely see.",
+  highlight: 'rely on but rarely see',
+  body: [
+    'At Geotab, that has meant improving API rate limiting, writing tests that protect older customer integrations, and tracing production issues.',
+    "I also work on control software for a prosthetic leg with the University of Alberta Bionix Club, and I've mentored middle school students in Python.",
+    'Whatever the project, I like to leave a system a little safer, faster and easier to build on than I found it.',
+  ],
+  // Quick-scan panel, drawn from the experience below.
+  facts: [
+    { label: 'Now', text: 'SDK team intern at Geotab', color: 'var(--pink)' },
+    { label: 'Building', text: 'Prosthetic leg software, Bionix', color: 'var(--teal)' },
+    { label: 'Taught', text: 'Python to middle schoolers', color: 'var(--purple)' },
+    { label: 'School', text: 'University of Alberta', color: 'var(--yellow)' },
+  ],
 }
 
 export const experience = [

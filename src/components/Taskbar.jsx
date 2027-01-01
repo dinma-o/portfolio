@@ -6,7 +6,8 @@ import '../styles/taskbar.css'
 // The OS taskbar, fixed to the bottom of the screen on every page position.
 export default function Taskbar({ active }) {
   const time = useClock()
-  const current = nav.find(n => n.href === `#${active}`) ?? nav[0]
+  // The home screen has no nav entry of its own: its window is welcome.exe.
+  const current = nav.find(n => n.href === `#${active}`) ?? { window: 'welcome.exe' }
 
   return (
     <footer className="taskbar" aria-label="Taskbar">
