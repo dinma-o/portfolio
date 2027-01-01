@@ -1,0 +1,108 @@
+.pad.pad--contact {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 32px 96px;
+  padding: 28px 32px 24px;
+}
+
+.contact-col {
+  flex: 0 1 340px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.contact-col--links { gap: 12px; }
+
+.note-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.note {
+  position: relative;
+  transform: rotate(-1deg);
+  background: var(--yellow);
+  border: 2px solid var(--navy);
+  box-shadow: var(--shadow-soft);
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.note__tape { width: 78px; height: 22px; }
+.note__tape--a { top: 6px; left: -27px; }
+.note__tape--b { bottom: 6px; right: -27px; }
+
+.note__title {
+  font-family: var(--font-pixel);
+  font-size: 22px;
+}
+
+.note textarea {
+  box-sizing: border-box;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px dashed var(--navy);
+  padding: 0;
+  resize: vertical;
+  font: inherit;
+  font-size: 18px;
+  color: var(--navy);
+}
+
+
+
+.send-btn { align-self: flex-start; }
+
+.note-hint { margin: -6px 0 0; font-size: 13px; color: var(--muted); }
+
+/* Sent state */
+.sent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding-top: 14px;
+}
+.note--sent {
+  display: block;
+  transform: rotate(2deg);
+  width: 100%;
+  max-width: 340px;
+  min-height: 190px;
+  box-sizing: border-box;
+  padding: 30px 20px 20px;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.sent__status { font-weight: 800; }
+
+/* Links column */
+.find-title {
+  font-variant-ligatures: none; /* Pixelify joins "fi" into a glyph that reads as "A" */
+  font-family: var(--font-pixel);
+  font-size: 18px;
+}
+.link-row {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border: 2px solid var(--navy);
+  border-radius: 10px;
+  background: var(--white);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+@container (max-width: 600px) {
+  .pad.pad--contact { padding: 32px 20px 8px; gap: 12px; }
+  #contact .win { padding-bottom: 32px; }
+}

@@ -1,0 +1,61 @@
+.nv {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 24px;
+  background: var(--cream);
+  border-bottom: 3px solid var(--navy);
+}
+
+.brand {
+  font-family: var(--font-pixel);
+  font-size: 22px;
+  text-decoration: none;
+}
+
+.ni { display: flex; gap: 4px; }
+.ni a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.ni a span { box-shadow: inset 0 -4px 0 transparent; transition: box-shadow 150ms; }
+.ni a[aria-current] span { box-shadow: inset 0 -4px 0 var(--yellow); }
+
+.mnav { display: none; }
+
+/* Narrow desktop widths: drop the icons so all five links fit. */
+@container (max-width: 700px) {
+  .ni a svg { display: none; }
+}
+
+@container (max-width: 600px) {
+  .nv { padding: 0; border-bottom-width: 2px; }
+  .brand, .ni { display: none; }
+  .mnav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+  }
+  .mnav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    font-weight: 800;
+    font-size: 14px;
+    text-decoration: none;
+    box-shadow: inset 0 -4px 0 transparent;
+  }
+  .mnav a[aria-current] { box-shadow: inset 0 -4px 0 var(--yellow); }
+}

@@ -1,0 +1,200 @@
+.home {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  /* Fill the screen below the top bar; the taskbar sits on its bottom edge. */
+  min-height: max(640px, calc(100svh - var(--nv-h)));
+  background: linear-gradient(#3f8fe0 0, #3f8fe0 30%, #57a6ea 30%, #57a6ea 52%, #78c0f2 52%, #78c0f2 70%, #a6daf8 70%);
+  border-bottom: 4px solid var(--navy);
+}
+
+.sky-art { position: absolute; }
+
+.hills {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 60px;
+  width: 100%;
+  height: 170px;
+}
+
+/* Desktop shortcut icons */
+.shorts {
+  position: absolute;
+  left: 24px;
+  top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  z-index: 2;
+}
+.short {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 88px;
+  min-height: 64px;
+  text-decoration: none;
+  color: var(--navy);
+  font-weight: 800;
+  font-size: 13px;
+}
+.short span {
+  background: var(--white);
+  border: 2px solid var(--navy);
+  border-radius: 4px;
+  padding: 0 6px;
+}
+.short:hover span { background: var(--yellow); }
+button.short { background: none; border: 0; padding: 0; font: inherit; font-weight: 800; font-size: 13px; cursor: pointer; }
+
+/* Polaroid of me stuck to the wallpaper, far right, on wide screens only.
+   Narrower screens have no spare sky; the "me" icon shows the photo there. */
+.polaroid {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  right: max(40px, 6%);
+  top: 150px;
+  width: 172px;
+  margin: 0;
+  padding: 9px 9px 5px;
+  background: var(--white);
+  border: 2px solid var(--navy);
+  box-shadow: var(--shadow-soft);
+  transform: rotate(5deg);
+}
+.polaroid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 22%;
+  border: 2px solid var(--navy);
+}
+.polaroid figcaption {
+  padding-top: 5px;
+  text-align: center;
+  font-family: var(--font-pixel);
+  font-size: 16px;
+}
+.polaroid__tape { width: 64px; height: 18px; }
+.polaroid__tape--a { top: -8px; left: 50%; transform: translateX(-50%) rotate(-4deg); }
+.polaroid__tape--b { bottom: 16px; left: -18px; transform: rotate(38deg); }
+
+@container (min-width: 1100px) {
+  .polaroid { display: block; }
+}
+
+/* Welcome window */
+.stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px 120px;
+}
+.welcome {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  background: var(--cream);
+  border: 3px solid var(--navy);
+  border-radius: 12px;
+  box-shadow: 10px 10px 0 rgba(30, 31, 75, 0.35);
+}
+/* welcome.exe pops open once the desktop is ready (after boot, or on load). */
+.welcome--wait { opacity: 0; }
+.welcome--pop { animation: welcome-pop 300ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes welcome-pop {
+  from { opacity: 0; transform: translateY(12px) scale(0.94); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome--pop { animation: none; }
+}
+
+.welcome__bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: var(--pink);
+  border-bottom: 3px solid var(--navy);
+  border-radius: 9px 9px 0 0;
+  font-family: var(--font-pixel);
+  font-size: 18px;
+  font-weight: 700;
+}
+.welcome__heart {
+  position: absolute;
+  right: -8px;
+  top: 74px;
+  transform: rotate(10deg);
+}
+.welcome__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 28px 24px 30px;
+}
+
+.hero-name {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: clamp(36px, 11cqw, 56px);
+  line-height: 1.05;
+}
+.role-pill {
+  font-weight: 800;
+  font-size: 17px;
+  background: var(--yellow);
+  border: 2px solid var(--navy);
+  border-radius: 999px;
+  padding: 2px 16px;
+}
+.hero-status {
+  margin: 2px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.hero-status__line span { white-space: nowrap; }
+.hero-status__dot { color: var(--pink); }
+.hero-blurb { margin: 0; }
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 10px;
+}
+.hero-btn { min-width: 170px; padding: 0 20px; }
+
+.taskbar-slot { height: var(--tb-h); flex: none; }
+
+@container (max-width: 600px) {
+  .home { min-height: calc(100svh - var(--nv-h)); }
+  .far, .taskbar-slot { display: none; }
+  .hills { bottom: 0; }
+  .shorts {
+    position: relative;
+    left: 0;
+    top: 0;
+    order: 3;
+    flex-direction: row;
+    justify-content: center;
+    padding: 0 8px 150px;
+  }
+  .stage { padding: 24px 16px 22px; }
+  .hero-btn { width: 100%; }
+}

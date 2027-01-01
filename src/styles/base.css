@@ -1,0 +1,117 @@
+/* Pixelify's capital C has a one-pixel gap and reads as O ("Ohidinma").
+   Borrow just that letter from Tiny5 (OFL), a matching pixel font. */
+@font-face {
+  font-family: 'Pixel C';
+  src: url('../assets/fonts/tiny5-C.woff2') format('woff2');
+  unicode-range: U+0043;
+  font-weight: 100 900; /* one weight for all: no fake bolding */
+  font-display: swap;
+}
+
+/* Design tokens from the approved design (portfolio-design/HANDOFF.md). */
+:root {
+  --navy: #1e1f4b;
+  --pink: #ff6fae;
+  --yellow: #ffd84d;
+  --teal: #4fd1b5;
+  --purple: #a98bff;
+  --cream: #fffdf6;
+  --sky: #6ea8ee;
+  --white: #ffffff;
+
+  --sky-dots: #a9d2fa;
+  --link-hover: #2546c9;
+  --muted: #5f6088;
+  --lilac-grey: #d9dbf0;
+  --ice: #c7e3ff;
+  --error: #b3124f;
+
+  --font-pixel: 'Pixel C', 'Pixelify Sans';
+  --font-body: Nunito, sans-serif;
+
+  --shadow-hard: 8px 8px 0 var(--navy);
+  --shadow-soft: 8px 8px 0 rgba(30, 31, 75, 0.25);
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--sky);
+  color: var(--navy);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+a { color: var(--navy); }
+a:hover { color: var(--link-hover); }
+
+section { scroll-margin-top: 76px; }
+
+
+/* Container the phone layout queries against (applies at 600px and below). */
+.cq { container-type: inline-size; }
+
+.page {
+  min-height: 100vh;
+  background-color: var(--sky);
+  background-image: radial-gradient(var(--sky-dots) 2px, transparent 2.5px);
+  background-size: 14px 14px;
+  font-size: 16px;
+  display: flex;
+  flex-direction: column;
+  --nv-h: 59px;  /* top bar height */
+  --tb-h: 59px;  /* fixed taskbar height */
+  padding-bottom: var(--tb-h); /* keep the page end clear of the taskbar */
+}
+
+/* Pressable chunky buttons: sink into their shadow when clicked. */
+.press:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 var(--navy) !important;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 26px;
+  background: var(--pink);
+  color: var(--navy);
+  border: 3px solid var(--navy);
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 var(--navy);
+  font: inherit;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn--yellow { background: var(--yellow); }
+.btn--white { background: var(--white); }
+
+/* Masking-tape strips used on the photo and sticky notes. */
+.tape {
+  position: absolute;
+  transform: rotate(-38deg);
+}
+.tape--yellow { background: rgba(255, 216, 77, 0.95); }
+.tape--pink { background: rgba(255, 111, 174, 0.95); }
+.tape--teal { background: rgba(79, 209, 181, 0.95); }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@container (max-width: 600px) {
+  .page { background: var(--cream); --nv-h: 50px; --tb-h: 52px; }
+  section { scroll-margin-top: 52px; }
+}

@@ -1,0 +1,67 @@
+.pad--about { padding: 28px 40px 36px; }
+.pad--about .win-title { text-align: left; }
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 48px;
+  align-items: start;
+  margin-top: 8px;
+}
+
+.about__text { max-width: 62ch; display: flex; flex-direction: column; gap: 14px; }
+.about__text p { margin: 0; font-size: 17px; line-height: 1.7; text-wrap: pretty; }
+
+.about__lead {
+  font-size: 24px !important;
+  line-height: 1.4 !important;
+  font-weight: 800;
+  margin-bottom: 4px !important;
+}
+.about__lead mark {
+  background: linear-gradient(transparent 55%, var(--yellow) 55%, var(--yellow) 92%, transparent 92%);
+  color: inherit;
+  padding: 0 2px;
+}
+
+/* Quick facts: a small "file properties" box */
+.facts {
+  border: 2px solid var(--navy);
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: 4px 4px 0 var(--navy);
+  overflow: hidden;
+}
+.facts__bar {
+  padding: 6px 12px;
+  background: var(--lilac-grey);
+  border-bottom: 2px solid var(--navy);
+  font-family: var(--font-pixel);
+  font-size: 14px;
+}
+.facts__list { margin: 0; padding: 6px 14px; }
+.facts__row { padding: 10px 0; }
+.facts__row + .facts__row { border-top: 2px dashed var(--lilac-grey); }
+.facts__row dt {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 1px 8px;
+  border: 2px solid var(--navy);
+  border-radius: 6px;
+  background: var(--chip);
+  font-family: var(--font-pixel);
+  font-size: 13px;
+}
+.facts__row dd { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.4; }
+
+@container (max-width: 900px) {
+  .about { grid-template-columns: 1fr; gap: 28px; }
+  .about__text { max-width: none; }
+}
+@container (max-width: 600px) {
+  .pad--about { padding: 20px 18px 24px; }
+  .about { margin-top: 4px; }
+  .facts { display: none; } /* the text already says it all on a phone */
+  .about__lead { font-size: 20px !important; }
+  .about__text p { font-size: 16px; }
+}

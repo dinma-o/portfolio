@@ -1,0 +1,85 @@
+.taskbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  box-sizing: border-box;
+  height: var(--tb-h);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--lilac-grey);
+  border-top: 3px solid var(--navy);
+  font-family: var(--font-pixel);
+  font-size: 17px;
+}
+
+.start {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 14px;
+  background: var(--teal);
+  border: 2px solid var(--navy);
+  box-shadow: 3px 3px 0 var(--navy);
+  font: inherit;
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.task {
+  padding: 6px 16px;
+  background: var(--white);
+  border: 2px solid var(--navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  animation: task-in 150ms ease-out;
+}
+@keyframes task-in {
+  from { opacity: 0; }
+}
+
+.task--status {
+  margin-left: auto;
+  padding: 6px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  animation: none;
+}
+.tray-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--teal);
+  border: 2px solid var(--navy);
+  animation: tray-pulse 2.4s steps(2) infinite;
+}
+@keyframes tray-pulse {
+  50% { background: var(--white); }
+}
+.tray-clock {
+  font-variant-numeric: tabular-nums;
+  min-width: 4.6em;
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .task, .tray-dot { animation: none; }
+}
+
+@container (max-width: 600px) {
+  .taskbar { padding: 4px 8px; gap: 8px; font-size: 15px; border-top-width: 2px; }
+  .start { min-height: 38px; padding: 0 10px; }
+  .task { padding: 4px 10px; }
+  .task--status { padding: 4px 10px; }
+  .tray-online { display: none; }
+  .tray-clock { min-width: 0; }
+}
