@@ -116,6 +116,7 @@ export const projects = [
   },
   {
     name: 'Quartz Events',
+    badges: ['1000+ user capacity'],
     blurb: 'Android event lottery app built by a team of six, with live data and automated tests.',
     stack: 'Java, Firestore, JUnit, Espresso',
     href: 'https://github.com/Airstrip123/quartz-events',
@@ -124,7 +125,8 @@ export const projects = [
   },
   {
     name: 'NeuroMotion',
-    blurb: 'Brain-computer interface that turns EEG signals into commands. 2nd place at natHacks 2025.',
+    badges: ['natHacks 2nd place', '73% accuracy'],
+    blurb: 'Brain-computer interface that turns EEG signals into commands, with a live brainwave dashboard.',
     stack: 'Python, Flask, OpenBCI',
     href: 'https://github.com/dinma-o/neuroMotion',
     art: 'pulse',
@@ -140,7 +142,8 @@ export const projects = [
   },
   {
     name: 'AI Support Chatbot',
-    blurb: 'Internal support chatbot with semantic search over documentation and automated ticket triage. Cut repetitive tickets by 25%.',
+    badges: ['25% fewer repetitive tickets'],
+    blurb: 'Internal support chatbot with semantic search over documentation and automated ticket triage.',
     stack: 'Python, Jira API, vector DB, GCP',
     href: null, // internal Geotab work: no public code
     art: 'chat',

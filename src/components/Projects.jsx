@@ -15,12 +15,19 @@ export default function Projects() {
             </div>
             <div className="card__body">
               <h3>{p.name}</h3>
+              {p.badges && (
+                <ul className="badges" aria-label="Highlights">
+                  {p.badges.map(b => <li key={b}>{b}</li>)}
+                </ul>
+              )}
               <p>{p.blurb}</p>
               <p className="card__stack">{p.stack}</p>
-              {p.href && (
+              {p.href ? (
                 <a className="card__link" href={p.href}>
                   View code<span className="visually-hidden">: {p.name}</span>
                 </a>
+              ) : (
+                <span className="card__private">Private code (internal project)</span>
               )}
             </div>
           </article>
