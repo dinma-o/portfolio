@@ -34,6 +34,11 @@
 
 .mnav { display: none; }
 
+/* Narrow desktop widths: drop the icons so all five links fit. */
+@container (max-width: 700px) {
+  .ni a svg { display: none; }
+}
+
 @container (max-width: 600px) {
   .nv { padding: 0; border-bottom-width: 2px; }
   .brand, .ni { display: none; }
