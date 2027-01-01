@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Window from './Window.jsx'
 import { links } from '../data.js'
 import { FORMSPREE_FORM_ID, NOTE_COOLDOWN_MS } from '../config.js'
@@ -8,7 +8,13 @@ const EMAIL_RE = /^\S+@\S+\.\S+$/
 const LAST_SENT_KEY = 'note-last-sent'
 const live = Boolean(FORMSPREE_FORM_ID)
 
-const lastSent = () => Number(localStorage.getItem(LAST_SENT_KEY)) || 0
+// Storage can throw (e.g. blocked cookies, some private modes): never let that break sending.
+const lastSent = () => {
+  try { return Number(localStorage.getItem(LAST_SENT_KEY)) || 0 } catch { return 0 }
+}
+const markSent = () => {
+  try { localStorage.setItem(LAST_SENT_KEY, String(Date.now())) } catch { /* cooldown is best effort */ }
+}
 
 function Tape() {
   return (
@@ -25,18 +31,29 @@ export default function Contact() {
   const [honey, setHoney] = useState('')
   const [error, setError] = useState('')
   const [status, setStatus] = useState('drafting') // drafting | sending | sent
+  const [invalid, setInvalid] = useState(null) // 'msg' | 'email' | null
+  const msgRef = useRef(null)
+  const emailRef = useRef(null)
+
+  const fail = (text, field = null) => {
+    setError(text)
+    setInvalid(field)
+    if (field === 'msg') msgRef.current?.focus()
+    if (field === 'email') emailRef.current?.focus()
+  }
 
   const onSubmit = async e => {
     e.preventDefault()
     const note = msg.trim(), from = email.trim()
-    if (!note) return setError('Write a note first.')
-    if (!EMAIL_RE.test(from)) return setError('Add your email so I can reply.')
-    if (!live) return setError("Notes can't be sent yet. Find me on LinkedIn for now.")
+    if (!note) return fail('Write a note first.', 'msg')
+    if (!EMAIL_RE.test(from)) return fail('Add your email so I can reply.', 'email')
+    if (!live) return fail("Notes can't be sent yet. Find me on LinkedIn for now.")
     if (Date.now() - lastSent() < NOTE_COOLDOWN_MS) {
-      return setError('Give it a minute before sending another note.')
+      return fail('Give it a minute before sending another note.')
     }
 
     setError('')
+    setInvalid(null)
     setStatus('sending')
     try {
       const res = await fetch(`https://formspree.io/f/${FORMSPREE_FORM_ID}`, {
@@ -45,12 +62,12 @@ export default function Contact() {
         body: JSON.stringify({ message: note, email: from, _gotcha: honey, _subject: 'New note from your portfolio' }),
       })
       if (!res.ok) throw new Error(`Formspree ${res.status}`)
-      localStorage.setItem(LAST_SENT_KEY, String(Date.now()))
-      setStatus('sent')
     } catch {
       setStatus('drafting')
-      setError("That didn't send. Try again, or find me on LinkedIn.")
+      return fail("That didn't send. Try again, or find me on LinkedIn.")
     }
+    markSent()
+    setStatus('sent')
   }
 
   const reset = () => {
@@ -61,6 +78,7 @@ export default function Contact() {
   const clearError = setter => e => {
     setter(e.target.value)
     setError('')
+    setInvalid(null)
   }
 
   return (
@@ -84,6 +102,9 @@ export default function Contact() {
               <label className="note__title" htmlFor="msg">Leave me a note</label>
               <textarea
                 id="msg"
+                ref={msgRef}
+                aria-invalid={invalid === 'msg' || undefined}
+                aria-describedby={invalid === 'msg' ? 'note-error' : undefined}
                 rows={5}
                 maxLength={2000}
                 placeholder="Write here..."
@@ -95,6 +116,9 @@ export default function Contact() {
               Your email
               <input
                 type="email"
+                ref={emailRef}
+                aria-invalid={invalid === 'email' || undefined}
+                aria-describedby={invalid === 'email' ? 'note-error' : undefined}
                 autoComplete="email"
                 placeholder="you@company.com"
                 value={email}
@@ -112,7 +136,7 @@ export default function Contact() {
               value={honey}
               onChange={e => setHoney(e.target.value)}
             />
-            {error && <div role="alert" className="form-error">{error}</div>}
+            {error && <div role="alert" id="note-error" className="form-error">{error}</div>}
             <button className="btn press send-btn" type="submit" disabled={status === 'sending'}>
               {status === 'sending' ? 'Sticking...' : 'Stick it'}
             </button>

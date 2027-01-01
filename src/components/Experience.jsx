@@ -7,11 +7,18 @@ export default function Experience() {
   const [open, setOpen] = useState(0)
   const tabs = useRef([])
 
-  // Arrow keys move between folder tabs, like a standard tab list.
+  // Arrow keys, Home and End move between folder tabs (standard tab list).
   const onKeyDown = e => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
-    if (!step) return
-    const next = (open + step + experience.length) % experience.length
+    if (e.target.getAttribute('role') !== 'tab') return
+    const last = experience.length - 1
+    const next = {
+      ArrowRight: open === last ? 0 : open + 1,
+      ArrowLeft: open === 0 ? last : open - 1,
+      Home: 0,
+      End: last,
+    }[e.key]
+    if (next === undefined) return
+    e.preventDefault()
     setOpen(next)
     tabs.current[next]?.focus()
   }
@@ -47,6 +54,7 @@ export default function Experience() {
             id={`panel-${i}`}
             aria-labelledby={`tab-${i}`}
             hidden={open !== i}
+            tabIndex={0}
             style={{ '--tint': job.tint }}
           >
             {job.roles.map(role => (

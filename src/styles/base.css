@@ -41,7 +41,6 @@ a:hover { color: var(--link-hover); }
 
 section { scroll-margin-top: 76px; }
 
-:focus-visible { outline: 3px solid var(--link-hover); outline-offset: 2px; }
 
 /* Container the phone layout queries against (applies at 600px and below). */
 .cq { container-type: inline-size; }
