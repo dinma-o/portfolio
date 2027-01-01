@@ -1,3 +1,13 @@
+/* Pixelify's capital C has a one-pixel gap and reads as O ("Ohidinma").
+   Borrow just that letter from Tiny5 (OFL), a matching pixel font. */
+@font-face {
+  font-family: 'Pixel C';
+  src: url('../assets/fonts/tiny5-C.woff2') format('woff2');
+  unicode-range: U+0043;
+  font-weight: 100 900; /* one weight for all: no fake bolding */
+  font-display: swap;
+}
+
 /* Design tokens from the approved design (portfolio-design/HANDOFF.md). */
 :root {
   --navy: #1e1f4b;
@@ -16,7 +26,7 @@
   --ice: #c7e3ff;
   --error: #b3124f;
 
-  --font-pixel: 'Pixelify Sans';
+  --font-pixel: 'Pixel C', 'Pixelify Sans';
   --font-body: Nunito, sans-serif;
 
   --shadow-hard: 8px 8px 0 var(--navy);
