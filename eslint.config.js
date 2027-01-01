@@ -5,7 +5,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
-  { ignores: ['dist'] },
+  { ignores: ['dist', 'public/legacy-v1'] }, // legacy-v1: prebuilt old site
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
