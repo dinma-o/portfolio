@@ -1,4 +1,4 @@
-import PixelArt from './PixelArt.jsx'
+import StartMenu from './StartMenu.jsx'
 import useClock from '../hooks/useClock.js'
 import { nav } from '../data.js'
 import '../styles/taskbar.css'
@@ -10,10 +10,7 @@ export default function Taskbar({ active }) {
 
   return (
     <footer className="taskbar" aria-label="Taskbar">
-      <a className="start press" href="#experience">
-        <PixelArt name="heart" width={18} height={16} />
-        Start
-      </a>
+      <StartMenu />
       {/* key remounts the label so it fades in on each change */}
       <span className="task" key={current.window}>
         <span className="visually-hidden">Now viewing: </span>
