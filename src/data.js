@@ -3,6 +3,9 @@
 export const links = {
   github: 'https://github.com/dinma-o',
   linkedin: 'https://www.linkedin.com/in/chidinmaobiokoye/',
+  // Kept in two parts and joined at runtime, so the address never appears
+  // whole in the page or bundle for simple email-harvesting bots.
+  email: ['dinma.obiokoye', 'gmail.com'],
   // TODO: add the resume PDF to public/ and point this at it, e.g. 'resume.pdf'.
   resume: null,
 }
@@ -135,3 +138,5 @@ export const skills = [
   { group: 'Frameworks', color: '#8fe3cf', items: ['.NET', 'Flask', 'JUnit', 'Mockito', 'Espresso', 'NumPy', 'SciPy'] },
   { group: 'Tools', color: '#ffd84d', items: ['Git', 'Sentry', 'Jira', 'BigQuery', 'PostgreSQL', 'Firestore', 'NuGet'] },
 ]
+
+export const emailAddress = () => links.email.join('@')
