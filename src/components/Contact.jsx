@@ -146,10 +146,12 @@ export default function Contact() {
 
       <div className="contact-col contact-col--links">
         <div className="find-title">Or find me here</div>
-        <a className="link-row" href={links.resume ?? '#contact'}>
+        {links.resume && (
+        <a className="link-row" href={links.resume}>
           <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" fill="#c7e3ff" stroke="#1e1f4b" strokeWidth="2" strokeLinejoin="round"><path d="M4 4h20l4 4v20H4z" /><path d="M9 4v8h13V4M9 28v-9h14v9" /></svg>
-          {links.resume ? 'Resume' : 'Resume [add PDF]'}
+          Resume
         </a>
+        )}
         <a className="link-row" href={links.linkedin}>
           <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" fill="#e6f3ff" stroke="#1e1f4b" strokeWidth="2" strokeLinejoin="round"><circle cx="16" cy="16" r="12" /><path d="M4 16h24M16 4c-8 8-8 16 0 24M16 4c8 8 8 16 0 24" fill="none" /></svg>
           LinkedIn
@@ -158,7 +160,6 @@ export default function Contact() {
           <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" fill="#e6f3ff" stroke="#1e1f4b" strokeWidth="2" strokeLinejoin="round"><path d="M4 6h24v20H4z" /><path d="M9 12l5 4-5 4M17 21h7" fill="none" /></svg>
           GitHub
         </a>
-        {!live && <div className="fine-print">Mockup: notes are not sent yet.</div>}
       </div>
     </Window>
   )

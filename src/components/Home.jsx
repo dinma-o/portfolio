@@ -16,10 +16,11 @@ const stars = [
 ]
 
 const shortcuts = [
-  { label: 'resume.pdf', icon: 'floppy', href: links.resume ?? '#contact' },
+  // The resume icon only appears once links.resume points at a real PDF.
+  links.resume && { label: 'resume.pdf', icon: 'floppy', href: links.resume, external: true },
   { label: 'GitHub', icon: 'monitor', href: links.github, external: true },
   { label: 'LinkedIn', icon: 'globe', href: links.linkedin, external: true },
-]
+].filter(Boolean)
 
 export default function Home() {
   return (
