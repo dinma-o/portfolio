@@ -25,6 +25,7 @@ const PhotoViewer = forwardRef(function PhotoViewer(_, ref) {
         <img
           className="viewer__img"
           src={`${import.meta.env.BASE_URL}me.jpg`}
+          loading="lazy"
           width="720"
           height="900"
           alt="Chidinma smiling, wearing glasses and a striped sweater"

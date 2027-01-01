@@ -60,7 +60,7 @@ export default function Home({ ready = true }) {
 
       <figure className="polaroid" aria-hidden="true">
         <span className="tape tape--yellow polaroid__tape polaroid__tape--a" />
-        <img src={`${import.meta.env.BASE_URL}me.jpg`} width="720" height="900" alt="" />
+        <img src={`${import.meta.env.BASE_URL}me-sm.jpg`} width="360" height="450" alt="" loading="lazy" />
         <figcaption>me.png</figcaption>
         <span className="tape tape--teal polaroid__tape polaroid__tape--b" />
       </figure>
