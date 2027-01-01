@@ -83,3 +83,47 @@ export const experience = [
     ],
   },
 ]
+
+// `art` names a drawing in components/ProjectArt.jsx; `color` is its panel.
+export const projects = [
+  {
+    name: 'Multiplayer Poker',
+    blurb: 'Owned the server and network protocol for a three-person team: 3 poker variants, load tested with 7+ clients.',
+    stack: 'Rust, TCP, serde, egui',
+    href: 'https://github.com/dinma-o/multiplayer-poker-rust',
+    art: 'cards',
+    color: '#4fd1b5',
+  },
+  {
+    name: 'Quartz Events',
+    blurb: 'Android event lottery app built by a team of six, with live data and automated tests.',
+    stack: 'Java, Firestore, JUnit, Espresso',
+    href: 'https://github.com/Airstrip123/quartz-events',
+    art: 'ticket',
+    color: '#ff9cc8',
+  },
+  {
+    name: 'NeuroMotion',
+    blurb: 'Brain-computer interface that turns EEG signals into commands. 2nd place at natHacks 2025.',
+    stack: 'Python, Flask, OpenBCI',
+    href: 'https://github.com/dinma-o/neuroMotion',
+    art: 'pulse',
+    color: '#a98bff',
+  },
+  {
+    name: 'NeuroTune',
+    blurb: 'Hands-free music player for people with motor impairments, controlled by eye tracking and EEG mood detection.',
+    stack: 'Python, Flask, SVM, eye tracking',
+    href: 'https://github.com/dinma-o/NeuroTune',
+    art: 'eye',
+    color: '#ffd84d',
+  },
+  {
+    name: 'AI Support Chatbot',
+    blurb: 'Internal support chatbot with semantic search over documentation and automated ticket triage. Cut repetitive tickets by 25%.',
+    stack: 'Python, Jira API, vector DB, GCP',
+    href: null, // internal Geotab work: no public code
+    art: 'chat',
+    color: '#9fd6ff',
+  },
+]
