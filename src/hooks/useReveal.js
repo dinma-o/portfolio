@@ -18,7 +18,8 @@ export default function useReveal() {
         setState('in')
         io.disconnect()
       },
-      { threshold: 0.12 },
+      // Start as soon as the window's top edge comes on screen, so no empty box shows.
+      { threshold: 0 },
     )
     io.observe(el)
     return () => io.disconnect()
