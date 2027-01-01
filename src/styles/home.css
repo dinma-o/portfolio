@@ -49,19 +49,23 @@
   padding: 0 6px;
 }
 .short:hover span { background: var(--yellow); }
+button.short { background: none; border: 0; padding: 0; font: inherit; font-weight: 800; font-size: 13px; cursor: pointer; }
 
-/* Polaroid of me, taped to the desktop beside the welcome window */
+/* Polaroid of me stuck to the wallpaper, far right, on wide screens only.
+   Narrower screens have no spare sky; the "me" icon shows the photo there. */
 .polaroid {
-  position: relative;
+  display: none;
+  position: absolute;
   z-index: 1;
-  flex: none;
-  width: 210px;
-  margin: -70px 30px 0 0; /* beside the window, a little higher; never over its text */
-  padding: 10px 10px 6px;
+  right: max(40px, 6%);
+  top: 150px;
+  width: 172px;
+  margin: 0;
+  padding: 9px 9px 5px;
   background: var(--white);
   border: 2px solid var(--navy);
   box-shadow: var(--shadow-soft);
-  transform: rotate(-6deg);
+  transform: rotate(5deg);
 }
 .polaroid img {
   display: block;
@@ -73,14 +77,18 @@
   border: 2px solid var(--navy);
 }
 .polaroid figcaption {
-  padding-top: 6px;
+  padding-top: 5px;
   text-align: center;
   font-family: var(--font-pixel);
-  font-size: 17px;
+  font-size: 16px;
 }
-.polaroid__tape { width: 70px; height: 20px; }
+.polaroid__tape { width: 64px; height: 18px; }
 .polaroid__tape--a { top: -8px; left: 50%; transform: translateX(-50%) rotate(-4deg); }
-.polaroid__tape--b { bottom: 18px; right: -20px; transform: rotate(-38deg); }
+.polaroid__tape--b { bottom: 16px; left: -18px; transform: rotate(38deg); }
+
+@container (min-width: 1100px) {
+  .polaroid { display: block; }
+}
 
 /* Welcome window */
 .stage {
@@ -152,11 +160,6 @@
 
 .taskbar-slot { height: var(--tb-h); flex: none; }
 
-/* Tablets and small laptops: a smaller polaroid so it clears the desktop icons. */
-@container (min-width: 601px) and (max-width: 960px) {
-  .polaroid { width: 168px; margin: -40px 22px 0 60px; }
-}
-
 @container (max-width: 600px) {
   .home { min-height: calc(100svh - var(--nv-h)); }
   .far, .taskbar-slot { display: none; }
@@ -170,15 +173,6 @@
     justify-content: center;
     padding: 0 8px 150px;
   }
-  .stage { padding: 24px 16px 22px; flex-direction: column; }
-  .polaroid {
-    width: 132px;
-    align-self: flex-end;
-    margin: 0 18px -16px 0; /* tuck over the window's top-right corner, clear of its title */
-    padding: 7px 7px 4px;
-    transform: rotate(4deg);
-  }
-  .polaroid figcaption { font-size: 14px; padding-top: 3px; }
-  .polaroid__tape { width: 52px; height: 16px; }
+  .stage { padding: 24px 16px 22px; }
   .hero-btn { width: 100%; }
 }

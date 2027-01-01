@@ -82,7 +82,7 @@ export default function Contact() {
   }
 
   return (
-    <Window id="contact" title="leave_a_note.exe" color="var(--pink)" label="Contact" padClass="pad--contact">
+    <Window id="contact" title="leave_a_note.exe" color="var(--pink)" label="Contact" padClass="pad--contact" stagger>
       <div className="contact-col">
         <h2 className="win-title">Get in touch</h2>
 

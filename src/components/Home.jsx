@@ -1,4 +1,6 @@
+import { useRef } from 'react'
 import PixelArt from './PixelArt.jsx'
+import PhotoViewer from './PhotoViewer.jsx'
 import { hero, links } from '../data.js'
 import '../styles/home.css'
 
@@ -23,6 +25,7 @@ const shortcuts = [
 ].filter(Boolean)
 
 export default function Home() {
+  const viewer = useRef(null)
   return (
     <section id="hello" className="home" aria-label="About">
       {clouds.map((c, i) => (
@@ -36,6 +39,11 @@ export default function Home() {
       ))}
 
       <div className="shorts">
+        {/* "me": a retro camera icon that opens my photo. */}
+        <button type="button" className="short" onClick={() => viewer.current?.open()}>
+          <PixelArt name="camera" width={48} height={40} />
+          <span>me</span>
+        </button>
         {shortcuts.map(s => (
           <a
             key={s.label}
@@ -48,19 +56,16 @@ export default function Home() {
           </a>
         ))}
       </div>
+      <PhotoViewer ref={viewer} />
+
+      <figure className="polaroid" aria-hidden="true">
+        <span className="tape tape--yellow polaroid__tape polaroid__tape--a" />
+        <img src={`${import.meta.env.BASE_URL}me.jpg`} width="720" height="900" alt="" />
+        <figcaption>me.png</figcaption>
+        <span className="tape tape--teal polaroid__tape polaroid__tape--b" />
+      </figure>
 
       <div className="stage">
-        <figure className="polaroid">
-          <span className="tape tape--yellow polaroid__tape polaroid__tape--a" aria-hidden="true" />
-          <img
-            src={`${import.meta.env.BASE_URL}me.jpg`}
-            width="720"
-            height="900"
-            alt="Chidinma smiling, wearing glasses and a striped sweater"
-          />
-          <figcaption aria-hidden="true">me.png</figcaption>
-          <span className="tape tape--teal polaroid__tape polaroid__tape--b" aria-hidden="true" />
-        </figure>
         <div className="welcome">
           <div className="welcome__bar">
             <span>welcome.exe</span>
