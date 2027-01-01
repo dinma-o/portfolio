@@ -1,0 +1,80 @@
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  color: var(--cream);
+  font-family: var(--font-pixel);
+}
+
+.boot__screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.boot__title { font-size: 40px; font-weight: 700; letter-spacing: 1px; }
+
+/* 10 chunky blocks that light up one after another (~1.3s in all) */
+.boot__bar {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+  width: 230px;
+  height: 26px;
+  padding: 3px;
+  box-sizing: border-box;
+  border: 3px solid var(--cream);
+}
+.boot__bar span {
+  background: var(--pink);
+  opacity: 0;
+  animation: boot-line 1ms forwards;
+  animation-delay: calc(var(--i) * 130ms);
+}
+
+/* The heart's navy outline would vanish on navy: outline it in cream. */
+.boot__heart path:first-child { fill: var(--cream); }
+
+.boot__log {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  width: 230px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.boot__log li { opacity: 0; animation: boot-line 1ms forwards; }
+.boot__log li:nth-child(1) { animation-delay: 250ms; }
+.boot__log li:nth-child(2) { animation-delay: 650ms; }
+.boot__log li:nth-child(3) { animation-delay: 1050ms; color: var(--yellow); }
+.boot__log b { color: var(--teal); font-weight: 500; }
+@keyframes boot-line { to { opacity: 1; } }
+
+.boot__hint {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--ice);
+  opacity: 0;
+  animation: boot-line 1ms 600ms forwards, boot-blink 1s steps(2) 600ms infinite;
+}
+.boot__hint-tap { display: none; }
+@media (hover: none) {
+  .boot__hint-key { display: none; }
+  .boot__hint-tap { display: inline; }
+}
+@keyframes boot-blink { 50% { opacity: 0.35; } }
+
+/* Power on: the screen collapses to a line, like an old CRT, then fades. */
+.boot--off {
+  animation: boot-crt 300ms ease-in forwards;
+  pointer-events: none;
+}
+@keyframes boot-crt {
+  0% { transform: scaleY(1); opacity: 1; }
+  55% { transform: scaleY(0.006); opacity: 1; }
+  100% { transform: scaleY(0.006) scaleX(0); opacity: 0; }
+}

@@ -108,6 +108,16 @@ button.short { background: none; border: 0; padding: 0; font: inherit; font-weig
   border-radius: 12px;
   box-shadow: 10px 10px 0 rgba(30, 31, 75, 0.35);
 }
+/* welcome.exe pops open once the desktop is ready (after boot, or on load). */
+.welcome--wait { opacity: 0; }
+.welcome--pop { animation: welcome-pop 300ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes welcome-pop {
+  from { opacity: 0; transform: translateY(12px) scale(0.94); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .welcome--pop { animation: none; }
+}
+
 .welcome__bar {
   display: flex;
   justify-content: space-between;

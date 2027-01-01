@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import TopBar from './components/TopBar.jsx'
 import Home from './components/Home.jsx'
 import Experience from './components/Experience.jsx'
@@ -7,11 +7,16 @@ import Skills from './components/Skills.jsx'
 import Contact from './components/Contact.jsx'
 import Taskbar from './components/Taskbar.jsx'
 import useActiveSection from './hooks/useActiveSection.js'
+import Boot from './components/Boot.jsx'
+import { shouldBoot } from './boot.js'
 
 const SECTIONS = ['hello', 'experience', 'projects', 'skills', 'contact']
 
 export default function App() {
   const active = useActiveSection(SECTIONS)
+  const [booting] = useState(shouldBoot)
+  const [ready, setReady] = useState(!booting)
+  const onBooted = useCallback(() => setReady(true), [])
 
   // Links like /portfolio/#projects: the browser tried to jump before the
   // page existed, so jump once it has rendered.
@@ -25,7 +30,7 @@ export default function App() {
       <div className="page">
         <TopBar active={active} />
         <main>
-          <Home />
+          <Home ready={ready} />
           <div className="wrap">
             <Experience />
             <Projects />
@@ -34,6 +39,7 @@ export default function App() {
           </div>
         </main>
         <Taskbar active={active} />
+        {booting && <Boot onDone={onBooted} />}
       </div>
     </div>
   )

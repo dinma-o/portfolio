@@ -24,7 +24,7 @@ const shortcuts = [
   { label: 'LinkedIn', icon: 'globe', href: links.linkedin, external: true },
 ].filter(Boolean)
 
-export default function Home() {
+export default function Home({ ready = true }) {
   const viewer = useRef(null)
   return (
     <section id="hello" className="home" aria-label="About">
@@ -66,7 +66,7 @@ export default function Home() {
       </figure>
 
       <div className="stage">
-        <div className="welcome">
+        <div className={`welcome ${ready ? 'welcome--pop' : 'welcome--wait'}`}>
           <div className="welcome__bar">
             <span>welcome.exe</span>
             <span aria-hidden="true">_ □ ×</span>
