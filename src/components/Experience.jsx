@@ -50,6 +50,7 @@ export default function Experience() {
           <div
             key={job.org}
             className="folder"
+            data-stagger
             role="tabpanel"
             id={`panel-${i}`}
             aria-labelledby={`tab-${i}`}

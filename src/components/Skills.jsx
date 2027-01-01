@@ -11,7 +11,7 @@ export default function Skills() {
   return (
     <Window id="skills" title="my_laptop.png" color="var(--teal)" label="Skills" padClass="pad--skills">
       <h2 className="win-title">Skills</h2>
-      <div className="lid">
+      <div className="lid" data-stagger>
         {skills.map(({ group, color, items }) => (
           <div className="sk-row" key={group} style={{ '--c': color }}>
             <h3>{group}</h3>

@@ -7,7 +7,7 @@ export default function Projects() {
   return (
     <Window id="projects" title="C:\dinma\projects" color="var(--yellow)" label="Projects">
       <h2 className="win-title">Projects</h2>
-      <div className="grid">
+      <div className="grid" data-stagger>
         {projects.map(p => (
           <article className="card" key={p.name}>
             <div className="art" style={{ background: p.color }}>
