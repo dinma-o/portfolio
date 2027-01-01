@@ -6,19 +6,20 @@ Personal portfolio website showcasing my projects, skills, and experience as a S
 
 ## Tech Stack
 
-- **Frontend:** React 18, Tailwind CSS
+- **Frontend:** React 18, CSS
 - **Build Tool:** Vite
-- **Deployment:** GitHub Pages
-- **Font:** JetBrains Mono
+- **Deployment:** GitHub Pages (GitHub Actions)
+- **Fonts:** Pixelify Sans, Nunito
 
 ## Features
 
-- Terminal-inspired UI design
+- Desktop-inspired UI design with pixel art
 - Responsive layout for all devices
 - Smooth scroll navigation
-- Dynamic progress bar
-- Project showcase with live links
-- Skills grid with hover effects
+- Experience folder with tabs for each role
+- Project showcase with links to code
+- Skills shown as laptop stickers
+- Contact form
 
 ## Run Locally
 
@@ -34,22 +35,17 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) in your browser.
+Open [http://localhost:5173/portfolio/](http://localhost:5173/portfolio/) in your browser.
 
 ## Deploy
 
-```bash
-# Build and deploy to GitHub Pages
-npm run deploy
-```
+Pushing to `main` builds the site and deploys it to GitHub Pages automatically.
 
 ## Contact
 
 - **Email:** obiokoye@ualberta.ca
-- **LinkedIn:** [chidinma-obi-okoye](https://www.linkedin.com/in/chidinma-obi-okoye-4436002a0/)
-- **GitHub:** [dinma-o](https://github.com/Airstrip123)
+- **LinkedIn:** [chidinmaobiokoye](https://www.linkedin.com/in/chidinmaobiokoye/)
+- **GitHub:** [dinma-o](https://github.com/dinma-o)
 ---
 
 © 2025 Chidinma Obi-Okoye
-
-
