@@ -8,11 +8,11 @@ export const links = {
 }
 
 export const nav = [
-  { href: '#hello', label: 'About', icon: 'about' },
-  { href: '#experience', label: 'Experience', icon: 'experience', short: 'Work' },
-  { href: '#projects', label: 'Projects', icon: 'projects', short: 'Projects' },
-  { href: '#skills', label: 'Skills', icon: 'skills', short: 'Skills' },
-  { href: '#contact', label: 'Contact', icon: 'contact', short: 'Contact' },
+  { href: '#hello', label: 'About', icon: 'about', window: 'welcome.exe' },
+  { href: '#experience', label: 'Experience', icon: 'experience', short: 'Work', window: 'experience_folder' },
+  { href: '#projects', label: 'Projects', icon: 'projects', short: 'Projects', window: 'C:\\dinma\\projects' },
+  { href: '#skills', label: 'Skills', icon: 'skills', short: 'Skills', window: 'my_laptop.png' },
+  { href: '#contact', label: 'Contact', icon: 'contact', short: 'Contact', window: 'leave_a_note.exe' },
 ]
 
 export const hero = {

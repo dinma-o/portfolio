@@ -75,14 +75,8 @@ export default function Home() {
         </div>
       </div>
 
-      <div className="taskbar">
-        <a className="start press" href="#experience">
-          <PixelArt name="heart" width={18} height={16} />
-          Start
-        </a>
-        <span className="task">welcome.exe</span>
-        <span className="task task--status">online</span>
-      </div>
+      {/* The fixed taskbar (Taskbar.jsx) sits over this slot at load. */}
+      <div className="taskbar-slot" aria-hidden="true" />
     </section>
   )
 }

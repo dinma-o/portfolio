@@ -53,6 +53,9 @@ section { scroll-margin-top: 76px; }
   font-size: 16px;
   display: flex;
   flex-direction: column;
+  --nv-h: 59px;  /* top bar height */
+  --tb-h: 59px;  /* fixed taskbar height */
+  padding-bottom: var(--tb-h); /* keep the page end clear of the taskbar */
 }
 
 /* Pressable chunky buttons: sink into their shadow when clicked. */
@@ -99,6 +102,6 @@ section { scroll-margin-top: 76px; }
 }
 
 @container (max-width: 600px) {
-  .page { background: var(--cream); }
+  .page { background: var(--cream); --nv-h: 50px; --tb-h: 52px; }
   section { scroll-margin-top: 52px; }
 }

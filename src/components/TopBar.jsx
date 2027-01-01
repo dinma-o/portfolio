@@ -2,13 +2,13 @@ import PixelArt from './PixelArt.jsx'
 import { nav } from '../data.js'
 import '../styles/topbar.css'
 
-export default function TopBar() {
+export default function TopBar({ active }) {
   return (
     <nav className="nv" aria-label="Main">
       <a className="brand" href="#hello">dinma.exe</a>
       <div className="ni">
         {nav.map(item => (
-          <a key={item.href} href={item.href}>
+          <a key={item.href} href={item.href} aria-current={item.href === `#${active}` ? 'true' : undefined}>
             <PixelArt name={item.icon} width={24} height={20} />
             <span>{item.label}</span>
           </a>
@@ -16,7 +16,7 @@ export default function TopBar() {
       </div>
       <div className="mnav">
         {nav.filter(item => item.short).map(item => (
-          <a key={item.href} href={item.href}>{item.short}</a>
+          <a key={item.href} href={item.href} aria-current={item.href === `#${active}` ? 'true' : undefined}>{item.short}</a>
         ))}
       </div>
     </nav>
