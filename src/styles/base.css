@@ -16,7 +16,7 @@
   --ice: #c7e3ff;
   --error: #b3124f;
 
-  --font-pixel: 'Pixelify Sans', monospace;
+  --font-pixel: 'Pixelify Sans';
   --font-body: Nunito, sans-serif;
 
   --shadow-hard: 8px 8px 0 var(--navy);
