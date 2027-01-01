@@ -50,6 +50,17 @@ export default function Home() {
       </div>
 
       <div className="stage">
+        <figure className="polaroid">
+          <span className="tape tape--yellow polaroid__tape polaroid__tape--a" aria-hidden="true" />
+          <img
+            src={`${import.meta.env.BASE_URL}me.jpg`}
+            width="720"
+            height="900"
+            alt="Chidinma smiling, wearing glasses and a striped sweater"
+          />
+          <figcaption aria-hidden="true">me.png</figcaption>
+          <span className="tape tape--teal polaroid__tape polaroid__tape--b" aria-hidden="true" />
+        </figure>
         <div className="welcome">
           <div className="welcome__bar">
             <span>welcome.exe</span>
@@ -59,12 +70,6 @@ export default function Home() {
             <PixelArt name="heart" width={40} height={35} />
           </span>
           <div className="welcome__body">
-            <div className="photo">
-              {/* TODO: replace with the real photo; keep both tape strips. */}
-              <div className="photo__slot">Your photo</div>
-              <div className="tape tape--yellow photo__tape photo__tape--a" aria-hidden="true" />
-              <div className="tape tape--teal photo__tape photo__tape--b" aria-hidden="true" />
-            </div>
             <h1 className="hero-name">{hero.name}</h1>
             <div className="role-pill">{hero.role}</div>
             <p className="hero-blurb">{hero.blurb}</p>
