@@ -21,6 +21,8 @@ export const nav = [
 export const hero = {
   name: 'Chidinma',
   role: 'Software Engineer',
+  // Two lines: the program, then school and availability.
+  status: ['4th-year Software Engineering Co-op', ['University of Alberta', 'open to 2027 roles']],
   blurb: 'I love backend and API work, and making systems better: safer, faster and easier to build on.',
 }
 

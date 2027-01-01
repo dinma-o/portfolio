@@ -77,10 +77,19 @@ export default function Home({ ready = true }) {
           <div className="welcome__body">
             <h1 className="hero-name">{hero.name}</h1>
             <div className="role-pill">{hero.role}</div>
+            <p className="hero-status">
+              {hero.status.map(line => (
+                <span key={[].concat(line).join()} className="hero-status__line">
+                  {[].concat(line).map((part, i) => (
+                    <span key={part}>{i > 0 && <span className="hero-status__dot" aria-hidden="true"> · </span>}{part}</span>
+                  ))}
+                </span>
+              ))}
+            </p>
             <p className="hero-blurb">{hero.blurb}</p>
             <div className="hero-actions">
-              <a className="btn press hero-btn" href="#experience">Log in →</a>
-              <a className="btn btn--yellow press hero-btn" href="#contact">Guest: say hello</a>
+              <a className="btn press hero-btn" href="#experience">View my work →</a>
+              <a className="btn btn--yellow press hero-btn" href="#contact">Say hello</a>
             </div>
           </div>
         </div>
