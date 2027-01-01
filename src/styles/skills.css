@@ -1,0 +1,47 @@
+.pad--skills { padding: 24px 32px 32px; }
+
+.lid {
+  background: var(--lilac-grey);
+  border: 2px solid var(--navy);
+  border-radius: 18px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.sk-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.sk-row h3 {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: 18px;
+  border-bottom: 4px solid var(--c);
+  min-width: 130px;
+}
+
+/* The list is only semantic: stickers flow in the row like the design. */
+.stickers { display: contents; list-style: none; }
+
+.sticker {
+  display: inline-block;
+  transform: rotate(var(--tilt));
+  background: var(--c);
+  border: 2px solid var(--navy);
+  outline: 4px solid var(--white);
+  border-radius: var(--shape);
+  padding: 5px 13px;
+  font-weight: 800;
+  font-size: 14px;
+  box-shadow: 3px 4px 0 4px rgba(30, 31, 75, 0.22);
+}
+
+@container (max-width: 600px) {
+  .pad.pad--skills { padding: 32px 20px 8px; }
+  .lid { padding: 18px 14px; gap: 24px; }
+  .lid h3 { width: 100%; }
+}

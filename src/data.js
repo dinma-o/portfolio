@@ -127,3 +127,11 @@ export const projects = [
     color: '#9fd6ff',
   },
 ]
+
+export const skills = [
+  { group: 'Languages', color: '#ff9cc8', items: ['C#', 'Java', 'Python', 'Rust', 'TypeScript', 'SQL', 'Bash'] },
+  { group: 'AI', color: '#c9b6ff', items: ['RAG', 'MCP', 'Agentic workflows', 'AI-assisted code review', 'pgvector'] },
+  { group: 'Cloud / Infra', color: '#9fd6ff', items: ['Google Cloud Platform', 'Linux', 'GitLab CI'] },
+  { group: 'Frameworks', color: '#8fe3cf', items: ['.NET', 'Flask', 'JUnit', 'Mockito', 'Espresso', 'NumPy', 'SciPy'] },
+  { group: 'Tools', color: '#ffd84d', items: ['Git', 'Sentry', 'Jira', 'BigQuery', 'PostgreSQL', 'Firestore', 'NuGet'] },
+]
